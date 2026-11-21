@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Add the `phone` target form factor and the `android-phone` pack (Compose adaptive UI, Tauri 2
+  WebView alternative) with a complete example intent.
+- Add the advisory `tauri-webview` framework candidate to `android-phone` and `linux-desktop-gui`
+  (pack version 0.1.1).
+- Frozen BuildBench v0 and tt-1.1.0 pins/provenance unchanged.
+
 ## 0.2.0
 
 - Prebuilt static Linux x86_64 release binary with SHA-256 checksum, published by a tag-triggered

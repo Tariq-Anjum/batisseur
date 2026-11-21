@@ -143,3 +143,48 @@ fn linux_desktop_gui_routes_without_touching_macos_or_kiosk() {
         "linux-kiosk-touch"
     );
 }
+
+fn phone_intent() -> serde_json::Value {
+    serde_json::from_str(include_str!("../examples/android-phone.json")).unwrap()
+}
+#[test]
+fn phone_routes_to_android_phone() {
+    let r = route(&phone_intent()).unwrap();
+    assert_eq!(r["route_status"], "ok");
+    assert_eq!(r["selected_pack"], "android-phone");
+    assert_eq!(r["capabilities"][0], "implement:android-phone");
+    let terms = r["candidates"][0]["terms"].as_array().unwrap();
+    assert_eq!(terms.len(), 14);
+    let sum: i64 = terms.iter().map(|t| t["value"].as_i64().unwrap()).sum();
+    assert_eq!(r["candidates"][0]["score"], sum);
+    let pack: toml::Value = toml::from_str(include_str!("../packs/android-phone.toml")).unwrap();
+    let want: Vec<String> = pack["required_verifiers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_str().unwrap().to_string())
+        .collect();
+    let got = serde_json::to_string(&r).unwrap();
+    for v in want {
+        assert!(got.contains(&v), "missing verifier {v}");
+    }
+}
+#[test]
+fn tablet_fixture_still_selects_tablet() {
+    let r = route(&fixture("android-tablet")).unwrap();
+    assert_eq!(r["selected_pack"], "android-tablet");
+}
+#[test]
+fn phone_with_pointer_collides() {
+    let mut i = phone_intent();
+    i["interaction"]["primary_input"] = json!("pointer");
+    let r = route(&i).unwrap();
+    assert_eq!(r["route_status"], "needs_information");
+    assert_eq!(r["capabilities"], json!([]));
+}
+#[test]
+fn android_alone_still_abstains() {
+    let r = route(&fixture("android-alone")).unwrap();
+    assert_eq!(r["route_status"], "needs_information");
+    assert_eq!(r["selected_pack"], serde_json::Value::Null);
+}

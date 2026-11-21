@@ -52,6 +52,7 @@ pub fn packs() -> Result<Vec<Pack>, String> {
     let mut packs = [
         include_str!("../packs/android-tv.toml"),
         include_str!("../packs/android-tablet.toml"),
+        include_str!("../packs/android-phone.toml"),
         include_str!("../packs/macos-desktop.toml"),
         include_str!("../packs/linux-kiosk-touch.toml"),
         include_str!("../packs/web-pwa.toml"),

@@ -107,6 +107,7 @@
           "enum": [
             "tv",
             "tablet",
+            "phone",
             "desktop",
             "kiosk",
             "browser",

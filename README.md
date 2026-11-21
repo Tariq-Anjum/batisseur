@@ -32,6 +32,7 @@ cargo run -q -- packs list
 cargo run -q -- packs show android-tv
 cargo run -q -- validate examples/android-tv.json
 cargo run -q -- route examples/android-tv.json --json
+cargo run -q -- route examples/android-phone.json --json
 cargo run -q -- bench --json
 ```
 
@@ -47,7 +48,7 @@ permissions. The CLI executes no plan and writes no run state.
 | src/ | Deterministic routing library and CLI |
 | contracts/ | Pinned taxonomy, provenance, family/interaction maps, workflows |
 | schemas/ | JSON Schema 2020-12 input and output contracts |
-| packs/ | Nine platform/interaction packs and generic official references |
+| packs/ | Ten platform/interaction packs and generic official references |
 | bench/ | Frozen BuildBench v0 cases and expected routes |
 | tests/ | Routing, schema, benchmark and CLI subprocess checks |
 | skill/batisseur/ | Thin optional skill; not installed by this project |

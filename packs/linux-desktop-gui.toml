@@ -1,5 +1,5 @@
 id = "linux-desktop-gui"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["linux"]
 operating_systems = ["linux"]
@@ -37,3 +37,8 @@ fit_notes = "Rust-native, light runtime; review Slint licence terms (GPLv3, roya
 id = "gtk4-rs"
 name = "Rust + GTK 4 (gtk4-rs)"
 fit_notes = "LGPL toolkit with mature Linux desktop integration; heavier dependency set."
+
+[[framework_candidates]]
+id = "tauri-webview"
+name = "Tauri 2 (Rust core + WebKitGTK UI)"
+fit_notes = "MIT/Apache shell; reuses a web UI shared with Android; depends on system webkit2gtk-4.1."
