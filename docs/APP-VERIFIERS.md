@@ -13,6 +13,7 @@ When `batisseur route` emits `required_verifiers` for mobile or desktop GUI pack
 | `touch-targets` & `one-handed-reach` | Primary actions ≥ 44×44 pt (iOS) / 48×48 dp (Android); frequent navigation in bottom thumb zone. | Inspect tap bounds and thumb-reach layout on phone. |
 | `reduced-transparency` & `dynamic-type` | Respect OS Reduce Transparency, Low Power Mode, and text scaling without clipping or overlapping lines. | Toggle OS accessibility / text scale / battery saver and verify fallback to crisp solid surfaces. |
 | `split-view-multitasking` / `window-resize` / `keyboard-shortcuts` | Adaptive `NavigationSplitView` / multi-pane layout on tablet & desktop; full keyboard navigation (`⌘K`, `⌘1–4`, Esc) without pointer lock-in. | Resize window across compact/regular widths and drive core flows keyboard-only. |
+| `synchronized-release` (permanent policy) | **All platform targets of an app must be updated and released together** (e.g., Android + Linux + Apple binaries, GitHub Release tag, `SHA256SUMS`, store docs, and local installs stay on the exact same version). Never bump or ship one platform while leaving another on an older version. | Verify `gh release view <tag>` contains every target artifact + `SHA256SUMS`, and all version strings in repo match. |
 
 ### Quick Android Device Audit One-Liner (No PII Dumped)
 ```sh
