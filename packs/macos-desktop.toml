@@ -1,5 +1,5 @@
 id = "macos-desktop"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["macos"]
 operating_systems = ["macos"]
@@ -28,3 +28,8 @@ unsupported_penalty = 0
 id = "swiftui"
 name = "SwiftUI or AppKit"
 fit_notes = "Native desktop integration; confirm API availability."
+
+[[framework_candidates]]
+id = "swiftui-rust-ffi"
+name = "SwiftUI shell + Rust staticlib XCFramework"
+fit_notes = "Shares an existing Rust core with iOS/iPadOS/Android/Linux while keeping native macOS UI."

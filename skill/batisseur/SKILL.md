@@ -24,7 +24,9 @@ Do not install tools, change permissions, or start services through this skill.
 5. For a selected route, check risk_gate separately. A score or family label
    never grants authority. This CLI returns an advisory plan, not execution.
 6. Load only the selected pack with `batisseur packs show <id>`.
-   Consult `docs/SPEC.md` for the workflow and verifier contract as needed.
+   Consult `docs/SPEC.md` for the workflow and verifier contract, and
+   `docs/APP-VERIFIERS.md` for concrete ship-grade mobile/desktop app checks
+   (`idle-frame-budget`, `jank-budget`, `memory-budget`, `minimal-permissions`).
 
 Use `batisseur validate intent.json` for complete structural input checks.
 Use `batisseur bench --json` for frozen routing regression metrics.

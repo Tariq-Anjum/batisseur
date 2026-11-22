@@ -1,0 +1,48 @@
+id = "ios-phone"
+version = "0.1.0"
+taxonomy_version = "tt-1.1.0"
+platforms = ["ios"]
+operating_systems = ["ios"]
+form_factors = ["phone"]
+deployment_envs = ["store", "local"]
+application_kinds = ["gui"]
+modes = ["foreground"]
+runtimes = ["local", "networked", "hybrid"]
+interaction_profiles = ["direct_touch"]
+primary_inputs = ["touch"]
+offline_supported = true
+native_io_supported = true
+stack = "swiftui"
+required_verifiers = [
+  "touch-targets",
+  "safe-area-insets",
+  "dynamic-type",
+  "reduced-transparency",
+  "one-handed-reach",
+  "idle-frame-budget",
+  "jank-budget",
+  "minimal-permissions",
+]
+conflicts = []
+official_references = [
+  "https://developer.apple.com/documentation/swiftui",
+  "https://developer.apple.com/design/human-interface-guidelines/materials",
+  "https://developer.apple.com/documentation/identitylookup",
+]
+dependency_cost = 2
+maintenance_cost = 2
+context_cost = 1
+runtime_cost = 1
+licensing_penalty = 0
+security_penalty = 0
+unsupported_penalty = 0
+
+[[framework_candidates]]
+id = "swiftui"
+name = "SwiftUI (iOS Multiplatform)"
+fit_notes = "Native iOS UI with Liquid Glass, WidgetKit, AppIntents and extensions."
+
+[[framework_candidates]]
+id = "swiftui-rust-ffi"
+name = "SwiftUI shell + Rust staticlib XCFramework"
+fit_notes = "Shares an existing Rust core with Android/Linux while keeping 100% native Apple UI and extensions."

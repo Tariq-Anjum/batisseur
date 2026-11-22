@@ -53,6 +53,8 @@ pub fn packs() -> Result<Vec<Pack>, String> {
         include_str!("../packs/android-tv.toml"),
         include_str!("../packs/android-tablet.toml"),
         include_str!("../packs/android-phone.toml"),
+        include_str!("../packs/ios-phone.toml"),
+        include_str!("../packs/ipados-tablet.toml"),
         include_str!("../packs/macos-desktop.toml"),
         include_str!("../packs/linux-kiosk-touch.toml"),
         include_str!("../packs/web-pwa.toml"),

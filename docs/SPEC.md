@@ -165,7 +165,7 @@ successful routes (including abstentions) exit 0.
 
 ## Pack contract
 
-Ten versioned TOML packs are compiled into the executable, loaded as data
+Twelve versioned TOML packs are compiled into the executable, loaded as data
 when routing or inspecting them. Adding/editing a pack requires rebuilding;
 there is no runtime plugin loading or arbitrary code execution.
 
@@ -173,7 +173,7 @@ Each pack declares: id, version, taxonomy_version; typed eligibility arrays;
 interaction_profiles/primary_inputs; offline/native-I/O support; stack ID;
 framework_candidates (id/name/fit_notes); required_verifiers; conflicts;
 official_references; and seven explicit nonnegative cost/penalty heuristics.
-Frameworks are candidates, not mandates; the `tauri-webview` candidate is advisory, not a stack match. Official links are generic starting
+Frameworks are candidates, not mandates; advisory candidates such as `tauri-webview` and `swiftui-rust-ffi` are not stack matches. Official links are generic starting
 references and are not claimed to have been fetched during this offline build.
 Licensing, support and deployment suitability need project-specific review.
 No dynamic tool installation or heavyweight reference loading occurs.

@@ -1,5 +1,5 @@
 id = "android-phone"
-version = "0.1.0"
+version = "0.2.0"
 taxonomy_version = "tt-1.1.0"
 platforms = ["android"]
 operating_systems = ["android"]
@@ -13,7 +13,16 @@ primary_inputs = ["touch"]
 offline_supported = true
 native_io_supported = true
 stack = "compose-adaptive"
-required_verifiers = ["touch-targets", "edge-to-edge-insets", "predictive-back", "one-handed-reach"]
+required_verifiers = [
+  "touch-targets",
+  "edge-to-edge-insets",
+  "predictive-back",
+  "one-handed-reach",
+  "idle-frame-budget",
+  "jank-budget",
+  "memory-budget",
+  "minimal-permissions",
+]
 conflicts = []
 official_references = [
   "https://developer.android.com/develop/ui/compose/layouts/insets",

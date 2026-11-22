@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- Add `ios-phone` and `ipados-tablet` packs (SwiftUI Multiplatform + advisory `swiftui-rust-ffi`
+  candidate) with complete example intents.
+- Add the advisory `swiftui-rust-ffi` framework candidate to `macos-desktop` (pack version 0.1.1).
+- Add ship-grade app verifiers (`idle-frame-budget`, `jank-budget`, `memory-budget`,
+  `minimal-permissions`) to `android-phone` (0.2.0), `ios-phone`, and `ipados-tablet`, with
+  `docs/APP-VERIFIERS.md` reference card linked from `skill/batisseur/SKILL.md`.
+- Frozen BuildBench v0 and tt-1.1.0 pins/provenance unchanged.
+
 ## 0.3.0
 
 - Add the `phone` target form factor and the `android-phone` pack (Compose adaptive UI, Tauri 2

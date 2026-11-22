@@ -1,0 +1,33 @@
+{
+  "taxonomy_version": "tt-1.1.0",
+  "task_type": "implement",
+  "artifact": "code",
+  "work_kind": "new_product",
+  "target": {
+    "platform": "ios",
+    "os": "ios",
+    "form_factor": "phone",
+    "deployment_env": "store"
+  },
+  "interaction": {
+    "profile": "direct_touch",
+    "primary_input": "touch",
+    "focus_model": "spatial"
+  },
+  "application": {
+    "kind": "gui",
+    "runtime": "local",
+    "mode": "foreground"
+  },
+  "constraints": {
+    "offline": true,
+    "native_io": true,
+    "existing_stack": "swiftui"
+  },
+  "authority": {
+    "permitted_ops": [
+      "read",
+      "write"
+    ]
+  }
+}

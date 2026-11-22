@@ -188,3 +188,25 @@ fn android_alone_still_abstains() {
     assert_eq!(r["route_status"], "needs_information");
     assert_eq!(r["selected_pack"], serde_json::Value::Null);
 }
+#[test]
+fn ios_phone_routes_to_ios_phone() {
+    let intent: serde_json::Value =
+        serde_json::from_str(include_str!("../examples/ios-phone.json")).unwrap();
+    let r = route(&intent).unwrap();
+    assert_eq!(r["route_status"], "ok");
+    assert_eq!(r["selected_pack"], "ios-phone");
+    assert_eq!(r["capabilities"][0], "implement:ios-phone");
+    let terms = r["candidates"][0]["terms"].as_array().unwrap();
+    assert_eq!(terms.len(), 14);
+    let sum: i64 = terms.iter().map(|t| t["value"].as_i64().unwrap()).sum();
+    assert_eq!(r["candidates"][0]["score"], sum);
+}
+#[test]
+fn ipados_tablet_routes_to_ipados_tablet() {
+    let intent: serde_json::Value =
+        serde_json::from_str(include_str!("../examples/ipados-tablet.json")).unwrap();
+    let r = route(&intent).unwrap();
+    assert_eq!(r["route_status"], "ok");
+    assert_eq!(r["selected_pack"], "ipados-tablet");
+    assert_eq!(r["capabilities"][0], "implement:ipados-tablet");
+}

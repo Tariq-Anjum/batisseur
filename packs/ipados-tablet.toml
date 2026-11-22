@@ -1,0 +1,48 @@
+id = "ipados-tablet"
+version = "0.1.0"
+taxonomy_version = "tt-1.1.0"
+platforms = ["ios"]
+operating_systems = ["ios"]
+form_factors = ["tablet"]
+deployment_envs = ["store", "local"]
+application_kinds = ["gui"]
+modes = ["foreground"]
+runtimes = ["local", "networked", "hybrid"]
+interaction_profiles = ["direct_touch", "precision_pointer"]
+primary_inputs = ["touch", "pointer", "keyboard"]
+offline_supported = true
+native_io_supported = true
+stack = "swiftui"
+required_verifiers = [
+  "touch-targets",
+  "split-view-multitasking",
+  "window-resize",
+  "keyboard-shortcuts",
+  "reduced-transparency",
+  "idle-frame-budget",
+  "jank-budget",
+  "minimal-permissions",
+]
+conflicts = []
+official_references = [
+  "https://developer.apple.com/documentation/swiftui",
+  "https://developer.apple.com/design/human-interface-guidelines/materials",
+  "https://developer.apple.com/design/human-interface-guidelines/multitasking",
+]
+dependency_cost = 2
+maintenance_cost = 2
+context_cost = 1
+runtime_cost = 1
+licensing_penalty = 0
+security_penalty = 0
+unsupported_penalty = 0
+
+[[framework_candidates]]
+id = "swiftui"
+name = "SwiftUI (iPadOS Multiplatform)"
+fit_notes = "Adaptive NavigationSplitView, Stage Manager, pointer/keyboard and Liquid Glass."
+
+[[framework_candidates]]
+id = "swiftui-rust-ffi"
+name = "SwiftUI shell + Rust staticlib XCFramework"
+fit_notes = "Shares an existing Rust core with iOS/macOS/Android/Linux while keeping native iPadOS UI."
