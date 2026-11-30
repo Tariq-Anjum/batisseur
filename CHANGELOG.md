@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 (docs)
+
+- Add `docs/ANDROID-BUILD-CHECKLIST.md` (device prep incl. stay-awake, permissions, default-SMS role,
+  notification listener, RemoteInput, biometric, widgets, ship gates) and `docs/ANDROID-RE-RESEARCH.md`
+  (legal gate, untrusted-data rules, aapt2 → apktool --no-src → jadx → kuna → ghidra tool ladder),
+  from the Snipt 2026-11-30 research of rea, Apktool, kuna, Ghidra and CLI-Anything.
+- Frozen BuildBench v0 and tt-1.1.0 pins/provenance unchanged.
+
 ## 0.4.0
 
 - Add `ios-phone` and `ipados-tablet` packs (SwiftUI Multiplatform + advisory `swiftui-rust-ffi`

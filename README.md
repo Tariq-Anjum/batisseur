@@ -55,6 +55,7 @@ permissions. The CLI executes no plan and writes no run state.
 | tests/ | Routing, schema, benchmark and CLI subprocess checks |
 | skill/batisseur/ | Thin optional skill; not installed by this project |
 | docs/SPEC.md | Routing cascade, pack contract, state layout and boundaries |
+| docs/ANDROID-BUILD-CHECKLIST.md, docs/ANDROID-RE-RESEARCH.md | Android ship checklist and RE-assisted feature research workflow |
 
 ## Checks
 

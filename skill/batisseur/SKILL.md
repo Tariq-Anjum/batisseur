@@ -27,6 +27,8 @@ Do not install tools, change permissions, or start services through this skill.
    Consult `docs/SPEC.md` for the workflow and verifier contract, and
    `docs/APP-VERIFIERS.md` for concrete ship-grade mobile/desktop app checks
    (`idle-frame-budget`, `jank-budget`, `memory-budget`, `minimal-permissions`).
+   For `android-phone` also read `docs/ANDROID-BUILD-CHECKLIST.md`; for RE-assisted feature
+   research read `docs/ANDROID-RE-RESEARCH.md` (legal gate first).
 
 Use `batisseur validate intent.json` for complete structural input checks.
 Use `batisseur bench --json` for frozen routing regression metrics.
