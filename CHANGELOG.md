@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.3 (docs)
+
+- Add `docs/ANDROID-SENSITIVE-DATA.md` (at-rest encryption, unlock attempts and single native abort, held-secret
+  expiry, identity-based encrypted backup/restore, delete reservations, default-SMS-role limits, leakage, simplify rule),
+  `docs/ANDROID-WIDGET.md` (RemoteViews data path, launch token, IPC field tracing, vault gating, timed rows, layout,
+  one-shot animation) and `docs/AGENT-FIX-LOOP.md` (design/implement/review roles, task and chain templates, round caps,
+  failure modes, convergence data), from the Snipt 2026-12-01/02 vault, widget and companion rounds.
+- `docs/ANDROID-BUILD-CHECKLIST.md`: Tauri build environment, serialized cargo builds, APK path, gradlew mode,
+  duplicate wireless adb transport; links to the new docs. Linked from `skill/batisseur/SKILL.md`.
+- Frozen BuildBench v0 and tt-1.1.0 pins/provenance unchanged.
+
 ## 0.4.2 (docs)
 
 - Add `docs/MCP-TOOL-SERVER-CHECKLIST.md` (tool surface, workspace binding, pinned deps, folder guard, run limits,

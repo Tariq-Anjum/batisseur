@@ -43,14 +43,31 @@ Items marked [U] are from Android docs knowledge and must be re-verified against
 - androidx.biometric BiometricPrompt. Authenticators: BIOMETRIC_STRONG, optionally with DEVICE_CREDENTIAL (that combination is not supported on
   API 28-29 [U]). Gate app open and sensitive actions, not every screen. Provide a PIN fallback if no biometrics are enrolled.
 - Check on device with enrolled fingerprint: success, cancel, 5 failures lockout, app backgrounded mid-prompt.
+- Vault, attempt ids, abort, backup and delete rules: `ANDROID-SENSITIVE-DATA.md`.
 
 ## 7. Home-screen widgets
 - AppWidgetProvider or Glance. `updatePeriodMillis` has a 30-minute floor [U]; prefer update-on-event over timers (idle-frame-budget).
 - Provide a preview image, resizable layouts, solid fallback colours (no blur in RemoteViews), and tap target >= 48dp.
 - Check: add the widget, resize, reboot device, rotate, toggle dark mode; no crash in `$ADB logcat -b crash`.
+- Data path, launch token, vault gating, timed rows, animation: `ANDROID-WIDGET.md`.
 
 ## 8. Ship gates (run the batisseur verifiers, see APP-VERIFIERS.md)
 - idle-frame-budget, jank-budget, memory-budget: `$ADB shell dumpsys gfxinfo <pkg>`, `dumpsys meminfo <pkg>`.
 - edge-to-edge-insets, predictive-back (targetSdk >= 36), touch-targets 48dp, reduced-transparency, font scale 1.3.
 - Build artefacts: signed release APK/AAB, SHA256SUMS, versionCode bumped, same version on every platform (synchronized-release).
 - Restore device settings changed in section 1 and report what was run and the result.
+
+## 9. Build and install (Tauri 2 + Rust core)
+- Set the toolchain explicitly in the build command: `JAVA_HOME=<jdk-21> ANDROID_HOME=<sdk> NDK_HOME=<sdk>/ndk/<ver>
+  npx tauri android build --apk --target aarch64` (agents and chain scripts do not inherit your shell profile).
+- Shared machine: cap and serialize Rust builds, `CARGO_BUILD_JOBS=6 flock <shared>/cargo.lock <cargo or tauri cmd>`, for
+  every build and `cargo test`; Gradle `-Xmx2g`, `org.gradle.workers.max=4`. Why: parallel Android builds caused an OOM.
+- APK: `src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk` (debug:
+  `.../universal/debug/app-universal-debug.apk`). Copy it to `dist/<App>-arm64-v<version>.apk` before the next build.
+- The Tauri build flips the file mode of `src-tauri/gen/android/gradlew`: revert it (`git checkout -- <path>`) and
+  exclude it from commits.
+- Upgrade in place with `$ADB install -r <apk>` (keeps data); check the output says "Success" before any device test.
+- Wireless debugging adds a second transport for the same phone (`adb-<serial>-<id>._adb-tls-connect._tcp`), so plain
+  `adb` fails with "more than one device": pass `-s <serial>` or `$ADB disconnect <that name>`.
+- "no devices" while the phone is plugged in: USB is in charging/PTP mode with USB debugging off, or the authorization
+  prompt was not accepted; replug and accept it on the phone.

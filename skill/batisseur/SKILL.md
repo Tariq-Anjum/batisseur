@@ -27,7 +27,9 @@ Do not install tools, change permissions, or start services through this skill.
    Consult `docs/SPEC.md` for the workflow and verifier contract, and
    `docs/APP-VERIFIERS.md` for concrete ship-grade mobile/desktop app checks
    (`idle-frame-budget`, `jank-budget`, `memory-budget`, `minimal-permissions`).
-   For `android-phone` also read `docs/ANDROID-BUILD-CHECKLIST.md`; for RE-assisted feature
+   For `android-phone` also read `docs/ANDROID-BUILD-CHECKLIST.md` (plus `docs/ANDROID-SENSITIVE-DATA.md` for private
+   data or encrypted backup, `docs/ANDROID-WIDGET.md` for widgets); for multi-round agent fixes read
+   `docs/AGENT-FIX-LOOP.md`; for RE-assisted feature
    research read `docs/ANDROID-RE-RESEARCH.md` (legal gate first). For a local MCP tool server or sandboxed
    code-execution tool read `docs/MCP-TOOL-SERVER-CHECKLIST.md`.
 
