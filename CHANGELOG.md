@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 (docs)
+
+- Add `docs/MCP-TOOL-SERVER-CHECKLIST.md` (tool surface, workspace binding, pinned deps, folder guard, run limits,
+  protocol and test gates) from the 2026-12-02 Code Mode bridge build; linked from `skill/batisseur/SKILL.md`.
+- Frozen BuildBench v0 and tt-1.1.0 pins/provenance unchanged.
+
 ## 0.4.1 (docs)
 
 - Add `docs/ANDROID-BUILD-CHECKLIST.md` (device prep incl. stay-awake, permissions, default-SMS role,
