@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" role="img" aria-label="batisseur: pick the best starting setup for your app">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+<rect width="800" height="200" rx="16" fill="url(#g)"/>
+<g fill="#fff" fill-opacity=".25"><rect x="40" y="130" width="40" height="40" rx="6"/><rect x="88" y="130" width="40" height="40" rx="6"/><rect x="64" y="82" width="40" height="40" rx="6"/></g>
+<g fill="#fff" font-family="sans-serif" text-anchor="middle"><text x="420" y="104" font-size="56" font-weight="700">batisseur</text>
+<text x="420" y="144" font-size="22">Pick the best starting setup for your app</text></g>
+</svg>

@@ -1,85 +1,112 @@
+<div align="center">
+
+<img src="docs/assets/banner.svg" alt="batisseur banner" width="720">
+
 # batisseur
 
-**v0.4.0 (experimental; docs 0.4.3)** — a Rust CLI that routes typed software-build intents
-to a small platform capability set. It explains scores, abstains on missing
-information and ambiguous choices, and reports permission gaps.
+**A small command-line helper that looks at what software you want to build and suggests the best starting setup for it.**
 
-The pinned [tisserand taxonomy](https://github.com/Tariq-Anjum/tisserand) is the
-shared task-type contract (tt-1.1.0). Platform and interaction fields filter
-within that type; they never choose a replacement type.
+![Status](https://img.shields.io/badge/status-experimental-orange?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-0.4.0-blue?style=for-the-badge)
+![Rust](https://img.shields.io/badge/Rust-CLI-000000?style=for-the-badge&logo=rust&logoColor=white)
+![Platform](https://img.shields.io/badge/Linux-64--bit-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
-## Install
+</div>
 
-Prebuilt static binary for Linux x86_64 (checksum-verified, installs to `~/.local/bin`, no root):
+## 🧱 What is this?
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/Tariq-Anjum/batisseur/main/install.sh | sh
-batisseur --version
+Say you want to build an app: a phone app, a TV app, a Linux tool or a browser add-on. You describe your idea in a short, structured file. batisseur reads it and recommends which "pack" (a ready-made set of tools and checks for one kind of app) fits best.
+
+It always shows why it chose that pack. If your description is missing something, or two choices look equally good, it says so instead of guessing. It also tells you if the plan needs permissions you have not given.
+
+```mermaid
+flowchart LR
+    A["Your idea file"] --> B["validate: is it complete?"]
+    B --> C["route: score the packs"]
+    C --> D["Best pack and why"]
+    C --> E["Need more information"]
+    C --> F["Permission gaps"]
 ```
 
-Or download the `.tar.gz` and `.sha256` from the GitHub Releases page and check them with `sha256sum -c`.
+> [!NOTE]
+> It only gives advice. It does not build anything, run any plan or save any state.
 
-## Build from source
+## 👥 Who is it for?
 
-Build with a Rust toolchain and the dependencies in Cargo.lock available in
-your Cargo cache. Repository configuration enforces offline dependency access.
-For a fresh machine, deliberately provision the locked dependencies first;
-this CLI does not install or download tools.
+- People planning a new app who want a second opinion on the starting setup.
+- Developers and AI assistants that need a clear, repeatable way to pick a platform.
 
-```sh
-cargo build --locked --offline
-cargo run -q -- packs list
-cargo run -q -- packs show android-tv
-cargo run -q -- validate examples/android-tv.json
-cargo run -q -- route examples/android-tv.json --json
-cargo run -q -- route examples/android-phone.json --json
-cargo run -q -- route examples/ios-phone.json --json
-cargo run -q -- route examples/ipados-tablet.json --json
-cargo run -q -- bench --json
-```
+## ✨ What can it do?
 
-`route` emits `needs_information` for incomplete typed input or close scores.
-Check `risk_gate.status` separately: a selected route may still require
-permissions. The CLI executes no plan and writes no run state.
-`validate` checks complete typed input, not feasibility or authority.
+| | Feature |
+|---|---|
+| 📦 | List the 12 built-in packs (Android phone, Android tablet, Android TV, iPhone, iPad, Linux desktop app, Linux command line tool, Linux background service, Linux touch kiosk, macOS app, browser extension, web app). |
+| ✅ | Check that your description file is complete. |
+| 🎯 | Recommend a pack and explain the score. |
+| ❓ | Say "I need more information" when your description is unclear. |
+| 🔐 | Report permission gaps separately from the recommendation. |
 
-## Layout
+## 🚀 How to start
 
-| Path | Purpose |
-| --- | --- |
-| src/ | Deterministic routing library and CLI |
-| contracts/ | Pinned taxonomy, provenance, family/interaction maps, workflows |
-| schemas/ | JSON Schema 2020-12 input and output contracts |
-| packs/ | Twelve platform/interaction packs (`android-phone`, `android-tablet`, `android-tv`, `browser-extension`, `cli-linux`, `daemon-linux`, `ios-phone`, `ipados-tablet`, `linux-desktop-gui`, `linux-kiosk-touch`, `macos-desktop`, `web-pwa`) |
-| examples/ | Six complete example intent JSON files (`android-phone`, `android-tv`, `cli-linux`, `ios-phone`, `ipados-tablet`, `linux-desktop-gui`) |
-| bench/ | Frozen 16-case BuildBench v0 suite and expected routes |
-| tests/ | Routing, schema, benchmark and CLI subprocess checks |
-| skill/batisseur/ | Thin optional skill (`SKILL.md`); not installed by this project |
-| docs/ | Specification, verifier reference, checklists, and workflow docs (below) |
-| CHANGELOG.md | Release and documentation history |
+1. Install the ready-made program for Linux (64-bit). Download `install.sh` from this repository, then run:
 
-## Documentation
+   ```sh
+   sh install.sh
+   batisseur --version
+   ```
 
-| Document | Covers |
-| --- | --- |
-| `docs/SPEC.md` | Routing cascade, pack contract, run-state layout, and scope boundaries |
-| `docs/APP-VERIFIERS.md` | Ship-grade mobile/desktop verifiers (`idle-frame-budget`, `jank-budget`, `memory-budget`, `minimal-permissions`, synchronized-release policy) |
-| `docs/ANDROID-BUILD-CHECKLIST.md` | Android phone device prep, permissions, default-SMS role, notification listener, RemoteInput, biometric, widgets, Tauri 2 + Rust build/install, and ship gates |
-| `docs/ANDROID-SENSITIVE-DATA.md` | At-rest encryption, biometric/PIN unlock and single native abort, held-secret expiry, identity-based encrypted backup/restore, delete reservations, and leakage controls |
-| `docs/ANDROID-WIDGET.md` | RemoteViews data path, per-install launch token, IPC field tracing, vault gating, time-limited rows, layout, and zero-idle animation |
-| `docs/ANDROID-RE-RESEARCH.md` | Legal/ethics gate, untrusted-data rules, tool ladder, and clean-room RE-assisted feature research workflow |
-| `docs/AGENT-FIX-LOOP.md` | Multi-model design/implement/review roles, task and shell-chain templates, round caps, failure modes, and convergence data |
-| `docs/MCP-TOOL-SERVER-CHECKLIST.md` | Local sandboxed stdio MCP server design gates, folder guard, model-code run limits, and protocol tests |
+   It installs into `~/.local/bin` and needs no admin rights. You can also download the program and its checksum file from the Releases page of this repository.
 
-## Checks
+2. See the available packs:
 
-```sh
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-cargo run -q -- bench
-```
+   ```sh
+   batisseur packs list
+   batisseur packs show android-tv
+   ```
 
-No network, database or daemon is required. Framework entries are conservative
-candidates, and verifier lists are requirements; neither is proof of a built
-or verified application. Unsupported resource limits require pack evidence.
+3. Try an example description, from the `examples/` folder:
+
+   ```sh
+   batisseur validate examples/android-tv.json
+   batisseur route examples/android-tv.json --json
+   ```
+
+## 📍 Current status
+
+> [!WARNING]
+> Experimental, version 0.4.0. It works and is tested, but expect changes. Its suggestions are careful starting points, not proof that an app is built or verified.
+
+## 🧭 Need more detail?
+
+- [`docs/SPEC.md`](docs/SPEC.md): how the routing works.
+- [`docs/APP-VERIFIERS.md`](docs/APP-VERIFIERS.md): quality checks for finished apps.
+- [`docs/ANDROID-BUILD-CHECKLIST.md`](docs/ANDROID-BUILD-CHECKLIST.md): Android build steps and checks.
+- [`docs/ANDROID-SENSITIVE-DATA.md`](docs/ANDROID-SENSITIVE-DATA.md), [`docs/ANDROID-WIDGET.md`](docs/ANDROID-WIDGET.md), [`docs/ANDROID-RE-RESEARCH.md`](docs/ANDROID-RE-RESEARCH.md): Android topics.
+- [`docs/AGENT-FIX-LOOP.md`](docs/AGENT-FIX-LOOP.md): how several AI models can work together.
+- [`docs/MCP-TOOL-SERVER-CHECKLIST.md`](docs/MCP-TOOL-SERVER-CHECKLIST.md): safe design of local tool servers.
+- [`CHANGELOG.md`](CHANGELOG.md): what changed in each version.
+
+## 📄 License
+
+See the [`LICENSE`](LICENSE) file.
+
+## 🛠️ For developers
+
+<details>
+<summary>Build, test and folder layout</summary>
+
+- Written in Rust. Build and test (dependencies must already be in your Cargo cache; the repo is set to work offline):
+
+  ```sh
+  cargo build --locked --offline
+  cargo fmt --check
+  cargo clippy --all-targets -- -D warnings
+  cargo test
+  cargo run -q -- bench
+  ```
+
+- `route` returns `needs_information` for incomplete input or close scores. Check `risk_gate.status` separately: a chosen route may still need permissions. `validate` checks completeness only, not feasibility.
+- The task types come from the pinned tisserand taxonomy (tt-1.1.0). Platform and interaction fields narrow the choice within a type and never replace it.
+- Folders: `src/` (routing library and CLI), `contracts/` (taxonomy and maps), `schemas/` (JSON Schema 2020-12), `packs/`, `examples/`, `bench/` (16-case benchmark), `tests/`, `skill/batisseur/` (optional skill, not installed by this project).
+
+</details>
