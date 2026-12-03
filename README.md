@@ -74,7 +74,7 @@ flowchart LR
 ## 📍 Current status
 
 > [!WARNING]
-> Experimental, version 0.4.0. It works and is tested, but expect changes. Its suggestions are careful starting points, not proof that an app is built or verified.
+> Experimental. Program version 0.4.0 (the `Cargo.toml` package version). Docs version 0.4.3 (0.4.1 to 0.4.3 changed docs only). It works and is tested, but expect changes. Its suggestions are careful starting points, not proof that an app is built or verified.
 
 ## 🧭 Need more detail?
 

@@ -45,6 +45,11 @@ Evidence tags like (Snipt widget fix1→fix2) name the review round that found a
   earlier. Every path that protects an item (move **and** restore) runs the same cleanup, and reports failure if cleanup
   fails. — Restore skipped cleanup, then an older list overwrote newer protection (Snipt widget fix1→fix3).
 - **OTP codes never enter widget storage;** the app masks them before writing the snapshot.
+- **Every writer of the shared snapshot must carry every field.** The app rewrote the snapshot without a thread's OTP time, so a later
+  ordinary SMS could move a fresh-OTP thread out of the OTP tab (display only). Fix idea, not implemented: the app snapshot carries each
+  thread's latest OTP timestamp. Unverified on device.
+- **Fail closed when the protected-id lookup fails.** If the lookup errors during restore while an SMS arrives, a newly vaulted preview can show.
+  Fix idea, not implemented: set a native "previews suspended until next good sync" flag. Unverified on device.
 
 ## 5. Time-limited content (e.g. OTP shown for 15 minutes)
 - **Schedule an inexact `AlarmManager.set()` for the deadline** (no exact-alarm permission) that redraws **all**

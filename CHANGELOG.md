@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased (docs)
+
+- Add missing general lessons from the Snipt 1.2.0 results and pending issues: adb permission/listener grants for tests,
+  notification-action ids, release signing and upgrade test, realistic-size migration test, real-shape parser tuning,
+  UI/UX checks (new build checklist §8a), PIN back-off migration, aggregates under lock, private test data, widget snapshot
+  field loss and fail-closed lookup (both labelled unverified on device), and two fix-loop failure modes.
+- README now labels 0.4.0 as the program version (`Cargo.toml`) and 0.4.3 as the docs version (0.4.1 to 0.4.3 docs only).
+  `Cargo.toml` was not changed.
+
 ## 0.4.3 (docs)
 
 - Add `docs/ANDROID-SENSITIVE-DATA.md` (at-rest encryption, unlock attempts and single native abort, held-secret

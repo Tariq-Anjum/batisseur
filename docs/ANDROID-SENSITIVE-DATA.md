@@ -35,6 +35,7 @@ Evidence tags like (Snipt vault r15→r16) name the review round that found the 
   event and re-read status before rendering protected content. — UI flags kept previews visible after expiry and
   during retries (Snipt vault r11→r13).
 - **PIN back-off survives reboot and process death** (trust a boot count or a continuing process, not wall clock).
+  When the stored format changes, migrate old stored waits; test the exact tolerance edge. Both were open after Snipt 1.2.0 (reported by review, not fixed).
 
 ## 3. Held secrets (passphrases, decrypted backups kept for a retry)
 - **Hard expiry timer clears the buffers at the original deadline, with no exemptions.** — Checking only on resume left
@@ -87,6 +88,9 @@ Evidence tags like (Snipt vault r15→r16) name the review round that found the 
 - **Notifications:** generic text for vault items; cancel existing notifications when an item moves into the vault.
 - **Widgets:** see `ANDROID-WIDGET.md` (vaulted items excluded; OTP codes never stored).
 - **Clipboard:** mark copies sensitive (`EXTRA_IS_SENSITIVE`) and wipe after a short timeout.
+- **Totals and charts follow the same lock rule as lists:** a locked vault row showing debits only, or vaulted earlier-month amounts missing
+  from a chart, were reported by review in Snipt 1.2.0 (not fixed). Decide per aggregate: included, excluded or masked, and test both states.
+- **Private test data:** real messages used for testing stay outside the repo in a mode-700 folder, never in prompts or logs; the owner decides when to delete them.
 - **Upgrades:** old WebView storage (localStorage/IndexedDB) from earlier versions may still hold plaintext; check it on a
   phone upgraded from the last release.
 

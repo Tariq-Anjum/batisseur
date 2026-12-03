@@ -65,6 +65,8 @@ wait; echo chain-<job>-done
 | `adb: no devices` in a chain log while the build passed | check the install line for "Success"; reinstall after reconnecting |
 | Long `sleep` inside an orchestrator tool call hit the tool timeout | keep in-call waits short (< ~25 s); poll from the chain instead |
 | Read-only reviewer cannot run disk-backed tests or builds | implementer runs them and records results; reviewer marks them "inspected only" |
+| Implementer quota ran out mid-program | the next model takes over the same task files; keep tasks self-contained so the swap needs no context |
+| Second-family reviewer blocked by the harness's headless permissions | check the reviewer runs headless before the round; if blocked, record "second-family review not done" as an open item |
 
 ## 7. Data: what converged and why (Snipt, 2026-12-01/02)
 | Round(s) | Implementer wall time | Outcome |

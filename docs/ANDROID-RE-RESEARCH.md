@@ -25,7 +25,7 @@ build our own implementation. This doc is a workflow, not a tool install guide. 
 ## 3. Tool ladder (use the lowest rung that answers the question)
 | Rung | Tool | Use for | Cost / note |
 |---|---|---|---|
-| 0 | aapt2 dump badging / manifest (Android SDK build-tools, already in /mnt/MD/AI-tools/android-sdk) | permissions, components, SDK levels | seconds, no extra install |
+| 0 | aapt2 dump badging / manifest (Android SDK build-tools, `$ANDROID_HOME/build-tools/<ver>`) | permissions, components, SDK levels | seconds, no extra install |
 | 1 | apktool (Apache-2.0, Java) | decode manifest + resources to near-original XML, read smali | needs a JRE; decode only, do not rebuild or re-sign target apps |
 | 2 | a dex decompiler to Java (jadx is the usual choice [I]; not among the repos reviewed, install needs owner approval) | read logic of Kotlin/Java classes | moderate RAM |
 | 3 | Ghidra (Apache-2.0) or kuna (Apache-2.0, single Rust binary) | native libraries (.so) only | Ghidra is heavy; its README asks for JDK 25 while the local JDK is 21.0.13 [F], so Ghidra is blocked until the owner approves a JDK. Kuna needs no JVM. |

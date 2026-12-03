@@ -1,7 +1,6 @@
 # MCP tool server checklist (local, sandboxed)
 
-From the 2026-12-02 Code Mode bridge build (`/mnt/MD/AI-tools/mcp/codemode`, pi-codemode QuickJS sandbox for
-Antigravity). Use it for any local stdio MCP server that exposes file, shell or model-written-code capabilities.
+From the 2026-12-02 Code Mode bridge build (pi-codemode QuickJS sandbox for Antigravity). Use it for any local stdio MCP server that exposes file, shell or model-written-code capabilities.
 
 ## Design gates
 - **Smallest tool surface.** Expose read-only tools first; no external MCP servers until a static approved-tool list
