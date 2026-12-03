@@ -25,6 +25,7 @@ Learned while rewriting the READMEs of all owner projects (2026-12-03). Use it f
 - Mermaid: quote every label; no parentheses or slashes outside quotes; keep it small.
 - Leave blank lines around HTML blocks so Markdown inside still renders.
 - Keep machine-matched blocks (e.g. tisserand's quick-start markers) byte-identical.
+- GitHub shows the README of the **default branch** only. If work sits on another branch, put the README on the default branch too (links to branch-only files point at that branch) — never merge unapproved work just to show a README.
 - Mark generated READMEs: edit the source, not the copy (tisserand: `repo/README.md` → `scripts/export_public.py` → `public/`).
 
 ## CI lessons from the same pass
