@@ -6,8 +6,10 @@ Items marked [U] are from Android docs knowledge and must be re-verified against
 
 ## 1. Device ready (before any on-device test)
 - `$ADB devices -l`: exactly one device, state "device" (not unauthorized/offline). Several: always pass `-s <serial>`.
-- Stay awake while plugged in (so long tests do not lock): `$ADB shell svc power stayon true` (USB/AC/wireless),
-  or `$ADB shell settings put global stay_on_while_plugged_in 3` (3 = AC+USB). Restore at the end: `settings put global stay_on_while_plugged_in 0` [U].
+- Stay awake while plugged in (so long tests do not lock): first note the current value with
+  `$ADB shell settings get global stay_on_while_plugged_in`, then `$ADB shell svc power stayon true` (USB/AC/wireless),
+  or `$ADB shell settings put global stay_on_while_plugged_in 3` (3 = AC+USB). Restore the noted value at the end:
+  `settings put global stay_on_while_plugged_in <noted value>` [U].
 - Confirm awake and unlocked: `$ADB shell dumpsys power | grep -E 'mWakefulness|Display Power'`; wake with `input keyevent KEYCODE_WAKEUP`.
   A secure lock screen still blocks UI tests: owner unlocks or uses a test profile.
 - Install: `$ADB install -r app-debug.apk`; launch: `$ADB shell monkey -p <pkg> -c android.intent.category.LAUNCHER 1`.

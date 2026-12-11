@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Fix (from a Codex Sol 6.1 review, 2026-12-11): a non-UTF-8 argument made the CLI panic (exit 101); it is now an
+  error (exit 2). `--help` showed v0.2.0; it now shows the Cargo version. `ipados-tablet` pack 0.1.1 accepts
+  `keyboard_first` (keyboard was listed as an input but no profile allowed it). Tests added for all three.
+  BuildBench v0 still 16/16; tt-1.1.0 pins unchanged.
+- Docs: Android checklist restores the noted stay-awake value instead of 0; self-update guide states LiQuiD's retry
+  exactly and keeps an update found while the user was away.
+
 ## Unreleased (docs)
 
 - Add `docs/ANDROID-TV-APP.md` (Fire TV and Android TV home-screen apps: build shape, remote, becoming Home on

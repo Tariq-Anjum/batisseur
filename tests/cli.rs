@@ -75,3 +75,20 @@ fn file_routing_validation_and_error_streams() {
     assert!(!run(&["validate", path]).status.success());
     std::fs::remove_dir_all(&dir).unwrap();
 }
+#[test]
+fn help_shows_package_version() {
+    let out = run(&["--help"]);
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(text.starts_with(&format!("batisseur v{} ", env!("CARGO_PKG_VERSION"))), "{text}");
+}
+#[cfg(unix)]
+#[test]
+fn non_utf8_argument_is_an_error_not_a_panic() {
+    use std::os::unix::ffi::OsStrExt;
+    let out = Command::new(env!("CARGO_BIN_EXE_batisseur"))
+        .arg("validate")
+        .arg(std::ffi::OsStr::from_bytes(b"x\xff.json"))
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(2));
+}

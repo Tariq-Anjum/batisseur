@@ -1,7 +1,7 @@
 use serde_json::{json, Value};
 use std::{env, fs, process::ExitCode};
 
-const HELP:&str="batisseur v0.2.0 (experimental)\n\nUSAGE:\n  batisseur route <intent.json> [--json]\n  batisseur validate <intent.json>\n  batisseur packs list\n  batisseur packs show <id>\n  batisseur bench [--json]\n\nRouting is advisory and performs no execution. See docs/SPEC.md and schemas/.";
+const HELP:&str=concat!("batisseur v",env!("CARGO_PKG_VERSION")," (experimental)\n\nUSAGE:\n  batisseur route <intent.json> [--json]\n  batisseur validate <intent.json>\n  batisseur packs list\n  batisseur packs show <id>\n  batisseur bench [--json]\n\nRouting is advisory and performs no execution. See docs/SPEC.md and schemas/.");
 fn read(path: &str) -> Result<Value, String> {
     let bytes = fs::read(path).map_err(|e| format!("cannot read intent: {e}"))?;
     serde_json::from_slice(&bytes).map_err(|e| format!("invalid intent JSON: {e}"))
@@ -63,7 +63,15 @@ fn run(args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 fn main() -> ExitCode {
-    match run(&env::args().skip(1).collect::<Vec<_>>()) {
+    let args: Result<Vec<String>, _> = env::args_os().skip(1).map(|a| a.into_string()).collect();
+    let args = match args {
+        Ok(args) => args,
+        Err(bad) => {
+            eprintln!("batisseur: argument is not valid UTF-8: {}", bad.to_string_lossy());
+            return ExitCode::from(2);
+        }
+    };
+    match run(&args) {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::from(1),
         Err(e) => {

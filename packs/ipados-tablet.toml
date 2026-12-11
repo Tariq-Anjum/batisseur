@@ -1,5 +1,5 @@
 id = "ipados-tablet"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["ios"]
 operating_systems = ["ios"]
@@ -8,7 +8,7 @@ deployment_envs = ["store", "local"]
 application_kinds = ["gui"]
 modes = ["foreground"]
 runtimes = ["local", "networked", "hybrid"]
-interaction_profiles = ["direct_touch", "precision_pointer"]
+interaction_profiles = ["direct_touch", "precision_pointer", "keyboard_first"]
 primary_inputs = ["touch", "pointer", "keyboard"]
 offline_supported = true
 native_io_supported = true

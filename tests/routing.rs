@@ -210,3 +210,13 @@ fn ipados_tablet_routes_to_ipados_tablet() {
     assert_eq!(r["selected_pack"], "ipados-tablet");
     assert_eq!(r["capabilities"][0], "implement:ipados-tablet");
 }
+#[test]
+fn ipados_tablet_keyboard_first_routes() {
+    let mut intent: serde_json::Value =
+        serde_json::from_str(include_str!("../examples/ipados-tablet.json")).unwrap();
+    intent["interaction"]["profile"] = "keyboard_first".into();
+    intent["interaction"]["primary_input"] = "keyboard".into();
+    let r = route(&intent).unwrap();
+    assert_eq!(r["route_status"], "ok", "{r}");
+    assert_eq!(r["selected_pack"], "ipados-tablet");
+}

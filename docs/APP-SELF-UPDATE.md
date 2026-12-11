@@ -9,8 +9,9 @@ Checked end to end on the emulator against live GitHub, and on a Fire TV Stick (
 - Always the same signing key: Android refuses an update signed with another key. Settings survive an update.
 
 ## App side
-- Check `https://api.github.com/repos/<owner>/<repo>/releases/latest` once per start; if the network is not up yet,
-  once more two minutes later. No background service, no timers.
+- Check `https://api.github.com/repos/<owner>/<repo>/releases/latest` once per start. If it failed (network not up
+  yet), allow another check at the next start of the screen after two minutes. No background service, no timers.
+- If the user leaves the screen while the download runs, keep the result and offer it when they come back.
 - Only https, only github.com, api.github.com and *.githubusercontent.com. Follow redirects yourself and check
   each hop.
 - Download, compute SHA-256, compare with SHA256SUMS; read the downloaded APK with `getPackageArchiveInfo` and offer
