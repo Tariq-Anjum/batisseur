@@ -2,6 +2,10 @@
 
 ## Unreleased (docs)
 
+- Add `docs/ANDROID-TV-APP.md` (Fire TV and Android TV home-screen apps: build shape, remote, becoming Home on
+  each platform, driving Settings, other makers' apps and services, TV testing, owner-run clean-up) and
+  `docs/APP-SELF-UPDATE.md` (GitHub-release updates with checksum and versionCode checks), from LiQuiD 1.0 to 1.7.
+  Linked from README and `skill/batisseur/SKILL.md`. Packs, BuildBench v0 and tt-1.1.0 pins unchanged.
 - Add missing general lessons from the Snipt 1.2.0 results and pending issues: adb permission/listener grants for tests,
   notification-action ids, release signing and upgrade test, realistic-size migration test, real-shape parser tuning,
   UI/UX checks (new build checklist §8a), PIN back-off migration, aggregates under lock, private test data, widget snapshot

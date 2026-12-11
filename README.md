@@ -82,6 +82,8 @@ flowchart LR
 - [`docs/APP-VERIFIERS.md`](docs/APP-VERIFIERS.md): quality checks for finished apps.
 - [`docs/ANDROID-BUILD-CHECKLIST.md`](docs/ANDROID-BUILD-CHECKLIST.md): Android build steps and checks.
 - [`docs/ANDROID-SENSITIVE-DATA.md`](docs/ANDROID-SENSITIVE-DATA.md), [`docs/ANDROID-WIDGET.md`](docs/ANDROID-WIDGET.md), [`docs/ANDROID-RE-RESEARCH.md`](docs/ANDROID-RE-RESEARCH.md): Android topics.
+- [`docs/ANDROID-TV-APP.md`](docs/ANDROID-TV-APP.md): TV apps for Fire TV and Android TV (from LiQuiD).
+- [`docs/APP-SELF-UPDATE.md`](docs/APP-SELF-UPDATE.md): updating an app without an app store.
 - [`docs/AGENT-FIX-LOOP.md`](docs/AGENT-FIX-LOOP.md): how several AI models can work together.
 - [`docs/MCP-TOOL-SERVER-CHECKLIST.md`](docs/MCP-TOOL-SERVER-CHECKLIST.md): safe design of local tool servers.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each version.
