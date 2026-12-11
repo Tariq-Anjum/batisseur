@@ -67,7 +67,10 @@ fn main() -> ExitCode {
     let args = match args {
         Ok(args) => args,
         Err(bad) => {
-            eprintln!("batisseur: argument is not valid UTF-8: {}", bad.to_string_lossy());
+            eprintln!(
+                "batisseur: argument is not valid UTF-8: {}",
+                bad.to_string_lossy()
+            );
             return ExitCode::from(2);
         }
     };

@@ -79,7 +79,10 @@ fn file_routing_validation_and_error_streams() {
 fn help_shows_package_version() {
     let out = run(&["--help"]);
     let text = String::from_utf8_lossy(&out.stdout);
-    assert!(text.starts_with(&format!("batisseur v{} ", env!("CARGO_PKG_VERSION"))), "{text}");
+    assert!(
+        text.starts_with(&format!("batisseur v{} ", env!("CARGO_PKG_VERSION"))),
+        "{text}"
+    );
 }
 #[cfg(unix)]
 #[test]
