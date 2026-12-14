@@ -1,8 +1,10 @@
 # Updating an app without an app store
 
-**Owner rule (permanent, 2026-12-15):** every Android app we build (phone, tablet, TV) has this self-update from its
-GitHub releases, until the owner says otherwise or the app is listed in a store (then the store build drops it).
-batisseur enforces it as the `store-free-self-update` verifier on the android-phone, android-tablet and android-tv packs.
+**Owner rule (permanent, 2026-12-15):** every Android app (phone, tablet, TV) and every Linux app (desktop GUI, kiosk,
+CLI) we build updates itself from its GitHub releases, until the owner says otherwise or the app is listed in a store
+or distro repository (then that build drops it). batisseur enforces it as the `store-free-self-update` verifier on
+the android-phone, android-tablet, android-tv, linux-desktop-gui, linux-kiosk-touch and cli-linux packs.
+Linux services (daemon-linux) are left out: a service replacing itself is a persistent-service change the owner runs.
 
 From LiQuiD 1.4 to 1.5 (2026-12-11, Android TV) and Snipt 1.4.0 to 1.4.1 (2026-12-15, phone, Tauri + Kotlin plugin).
 Checked end to end on a Fire TV Stick and on a vivo phone with Android 16 (test builds updated themselves from live GitHub).
@@ -41,6 +43,18 @@ Checked end to end on a Fire TV Stick and on a vivo phone with Android 16 (test 
 - Errors from the native side must be plain sentences: the UI shows them as they are.
 - Before going online, update the privacy policy, README and any "no internet" wording in the app and store notes.
 - Play forbids self-updating apps: a Play build leaves out the updater and its two permissions.
+
+## Linux apps (Snipt 1.5.0, Tauri desktop)
+- Same release: a `<app>-linux-<arch>.tar.gz` bundle that carries its own user-scoped installer, plus `SHA256SUMS`.
+- Check `releases/latest` after each start (GUI) or with an `update` command (CLI); offer, never install unasked.
+- Use the system `curl` instead of an HTTP library: `--proto =https --proto-redir =https --tlsv1.2 --max-redirs 5
+  --max-filesize N`, and only start from github.com / api.github.com URLs. Check SHA-256 in-process.
+- Install with the bundle's own installer into ~/.local (no sudo, no root), never touching user data.
+- Only update a copy that runs from the installed path (~/.local/bin/<app>); for any other copy (dev build, distro
+  package) say how to update instead. After a self-update Linux reports the running file as `<path> (deleted)`.
+- Offer "Restart now": start the installed binary a second later through `sh -c 'sleep 1; exec "$0"'`, then quit.
+- Test without touching the real install: run the install step with `HOME` set to a temp directory against the
+  live release (Snipt: `cargo test -p tauri-plugin-telephony -- --ignored live_update`).
 
 ## Other makers' apps (add-ons)
 - Same flow, but take the hash from the release asset's `digest` field (`sha256:<64 hex>`); no SHA256SUMS needed.

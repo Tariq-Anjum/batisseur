@@ -1,5 +1,5 @@
 id = "linux-desktop-gui"
-version = "0.1.1"
+version = "0.1.2"
 taxonomy_version = "tt-1.1.0"
 platforms = ["linux"]
 operating_systems = ["linux"]
@@ -13,7 +13,7 @@ primary_inputs = ["pointer", "keyboard"]
 offline_supported = true
 native_io_supported = true
 stack = "rust-slint"
-required_verifiers = ["keyboard-only", "window-resize", "wayland-and-x11", "hidpi-scaling"]
+required_verifiers = ["keyboard-only", "window-resize", "wayland-and-x11", "hidpi-scaling", "store-free-self-update"]
 conflicts = []
 official_references = [
   "https://docs.slint.dev/latest/docs/rust/slint/",

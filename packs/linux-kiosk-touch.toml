@@ -1,5 +1,5 @@
 id = "linux-kiosk-touch"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["linux"]
 operating_systems = ["linux"]
@@ -13,7 +13,7 @@ primary_inputs = ["touch"]
 offline_supported = true
 native_io_supported = true
 stack = "qt-qml"
-required_verifiers = ["touch-targets", "rotation", "offline-start", "device-io"]
+required_verifiers = ["touch-targets", "rotation", "offline-start", "device-io", "store-free-self-update"]
 conflicts = []
 official_references = ["https://doc.qt.io/qt-6/qtquick-index.html"]
 dependency_cost = 2

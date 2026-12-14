@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Owner rule extended (2026-12-15): every Linux app updates itself from its GitHub releases too. `store-free-self-update`
+  added to linux-desktop-gui 0.1.2, linux-kiosk-touch 0.1.1 and cli-linux 0.1.1 (daemon-linux left out: a service
+  replacing itself is an owner-run change); BuildBench v0 expectations updated. `docs/APP-SELF-UPDATE.md` gains a
+  Linux section from Snipt 1.5.0.
+
 - Owner rule (2026-12-15, permanent until the owner says otherwise): every Android app updates itself from its GitHub
   releases. New verifier `store-free-self-update` on android-phone 0.2.1, android-tablet 0.1.1 and android-tv 0.1.1;
   BuildBench v0 expectations for android-tv and android-tablet updated to match. `docs/APP-SELF-UPDATE.md` gains the
