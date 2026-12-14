@@ -1,5 +1,5 @@
 id = "daemon-linux"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["linux"]
 operating_systems = ["linux"]
@@ -13,7 +13,7 @@ primary_inputs = ["none"]
 offline_supported = true
 native_io_supported = true
 stack = "rust"
-required_verifiers = ["restart", "idempotence", "resource-leaks", "signals"]
+required_verifiers = ["restart", "idempotence", "resource-leaks", "signals", "update-notice"]
 conflicts = []
 official_references = ["https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"]
 dependency_cost = 2

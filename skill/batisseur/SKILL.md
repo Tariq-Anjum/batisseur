@@ -30,7 +30,8 @@ Do not install tools, change permissions, or start services through this skill.
    For `android-phone` also read `docs/ANDROID-BUILD-CHECKLIST.md` (plus `docs/ANDROID-SENSITIVE-DATA.md` for private
    data or encrypted backup, `docs/ANDROID-WIDGET.md` for widgets); for `android-tv` read `docs/ANDROID-TV-APP.md`; for every Android pack
    (phone, tablet, TV) and Linux app pack (desktop GUI, kiosk, CLI) read `docs/APP-SELF-UPDATE.md`: GitHub
-   self-update is a permanent owner rule (`store-free-self-update` verifier) until the owner says otherwise; for multi-round agent fixes read
+   self-update is a permanent owner rule (`store-free-self-update` verifier) until the owner says otherwise;
+   Linux services (daemon-linux) get the `update-notice` rule from the same guide instead; for multi-round agent fixes read
    `docs/AGENT-FIX-LOOP.md`; for RE-assisted feature
    research read `docs/ANDROID-RE-RESEARCH.md` (legal gate first). For a local MCP tool server or sandboxed
    code-execution tool read `docs/MCP-TOOL-SERVER-CHECKLIST.md`.

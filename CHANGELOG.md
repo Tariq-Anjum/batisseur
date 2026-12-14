@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Owner rule (2026-12-15): Linux services never replace themselves; new `update-notice` verifier on daemon-linux
+  0.1.1 (daily check, notice in log and status, owner-run `update` command with health check and rollback). BuildBench
+  v0 expectations for daemon-linux and security-audit updated. Guide section in `docs/APP-SELF-UPDATE.md`.
+
 - Owner rule extended (2026-12-15): every Linux app updates itself from its GitHub releases too. `store-free-self-update`
   added to linux-desktop-gui 0.1.2, linux-kiosk-touch 0.1.1 and cli-linux 0.1.1 (daemon-linux left out: a service
   replacing itself is an owner-run change); BuildBench v0 expectations updated. `docs/APP-SELF-UPDATE.md` gains a

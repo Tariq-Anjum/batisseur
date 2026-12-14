@@ -4,7 +4,8 @@
 CLI) we build updates itself from its GitHub releases, until the owner says otherwise or the app is listed in a store
 or distro repository (then that build drops it). batisseur enforces it as the `store-free-self-update` verifier on
 the android-phone, android-tablet, android-tv, linux-desktop-gui, linux-kiosk-touch and cli-linux packs.
-Linux services (daemon-linux) are left out: a service replacing itself is a persistent-service change the owner runs.
+Linux services (daemon-linux) never replace themselves (a persistent-service change the owner runs); they follow the
+`update-notice` rule instead (owner rule, 2026-12-15): tell, and let the owner update with one command.
 
 From LiQuiD 1.4 to 1.5 (2026-12-11, Android TV) and Snipt 1.4.0 to 1.4.1 (2026-12-15, phone, Tauri + Kotlin plugin).
 Checked end to end on a Fire TV Stick and on a vivo phone with Android 16 (test builds updated themselves from live GitHub).
@@ -55,6 +56,16 @@ Checked end to end on a Fire TV Stick and on a vivo phone with Android 16 (test 
 - Offer "Restart now": start the installed binary a second later through `sh -c 'sleep 1; exec "$0"'`, then quit.
 - Test without touching the real install: run the install step with `HOME` set to a temp directory against the
   live release (Snipt: `cargo test -p tauri-plugin-telephony -- --ignored live_update`).
+
+## Linux services (update-notice)
+- At most once a day, check `releases/latest` (same curl and host rules as the Linux apps). No download.
+- When a newer version exists, write one line to the log and show it in the status output
+  ("<service> X is available; run <service> update"). Never install on its own.
+- `<service> update` (run by the owner): download the bundle, check SHA256SUMS, keep the current binary as
+  `<name>.old`, install user-scoped (no sudo), `systemctl --user restart <unit>`, wait for it to be active and pass
+  its health check; if not, put `<name>.old` back, restart again and say the update was rolled back.
+- Test: a test build with a lower version shows the notice; `update` reaches the new version healthy; a deliberately
+  broken bundle in a local test release rolls back.
 
 ## Other makers' apps (add-ons)
 - Same flow, but take the hash from the release asset's `digest` field (`sha256:<64 hex>`); no SHA256SUMS needed.
