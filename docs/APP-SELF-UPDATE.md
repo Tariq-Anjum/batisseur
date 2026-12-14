@@ -1,7 +1,11 @@
 # Updating an app without an app store
 
-From LiQuiD 1.4 to 1.5 (2026-12-11), a sideloaded Android TV app; the same works for any sideloaded Android app.
-Checked end to end on the emulator against live GitHub, and on a Fire TV Stick (a test build updated itself).
+**Owner rule (permanent, 2026-12-15):** every Android app we build (phone, tablet, TV) has this self-update from its
+GitHub releases, until the owner says otherwise or the app is listed in a store (then the store build drops it).
+batisseur enforces it as the `store-free-self-update` verifier on the android-phone, android-tablet and android-tv packs.
+
+From LiQuiD 1.4 to 1.5 (2026-12-11, Android TV) and Snipt 1.4.0 to 1.4.1 (2026-12-15, phone, Tauri + Kotlin plugin).
+Checked end to end on a Fire TV Stick and on a vivo phone with Android 16 (test builds updated themselves from live GitHub).
 
 ## Release side
 - Each release has a `vX.Y` tag, the APK, and a `SHA256SUMS` file listing the APK's hash.
@@ -23,6 +27,21 @@ Checked end to end on the emulator against live GitHub, and on a Fire TV Stick (
 - Add a `MY_PACKAGE_REPLACED` receiver for anything that must happen after the update (LiQuiD reopens its home screen).
 - A menu item "Updates" with the first lines of the release notes lets users check by hand.
 
+## Phone lessons (Snipt 1.4.x, Android 16)
+- Check reads only the release JSON; download the APK only after the user taps Install (mobile data), then run the
+  same checksum, package and versionCode checks.
+- Without the "install unknown apps" grant, open `Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES` with `package:<pkg>` and
+  tell the user to come back and tap Install again (`PackageManager.canRequestPackageInstalls()`).
+- Android 12+ installs a self-update **without asking** when the app holds REQUEST_INSTALL_PACKAGES. Set
+  `SessionParams.setRequireUserAction(USER_ACTION_REQUIRED)` (API 31+) so the user always confirms ("Update this app?").
+- The commit PendingIntent must be `FLAG_MUTABLE` on an explicit receiver (Android adds the result to it).
+- A phone app cannot reopen itself after the update: starting an activity from `MY_PACKAGE_REPLACED` is a blocked
+  background start. Post a notification "<App> X is installed. Tap to open" instead (it works and opened the app).
+- With a WebView UI, do the network part natively; the WebView CSP keeps no network hosts.
+- Errors from the native side must be plain sentences: the UI shows them as they are.
+- Before going online, update the privacy policy, README and any "no internet" wording in the app and store notes.
+- Play forbids self-updating apps: a Play build leaves out the updater and its two permissions.
+
 ## Other makers' apps (add-ons)
 - Same flow, but take the hash from the release asset's `digest` field (`sha256:<64 hex>`); no SHA256SUMS needed.
 - Choose the asset that fits the device's CPU type.
@@ -30,4 +49,7 @@ Checked end to end on the emulator against live GitHub, and on a Fire TV Stick (
 ## Tests
 - Emulator: install the previous public release, let it update from live GitHub, check settings are kept.
 - Device: install a test build with a lower version (LiQuiD used "1.3.9") and let it update itself.
+- Two-step trick when the newest public release is the same version: give the test build the public versionName with
+  a versionCode between the public one and the next release, install it with adb (data kept), publish the next
+  release, then let the test build update itself. `adb install -r` of the new build also fires MY_PACKAGE_REPLACED.
 - Release notes must say when an update needs the computer (for LiQuiD: when the accessibility XML changed).

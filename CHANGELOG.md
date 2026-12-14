@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Owner rule (2026-12-15, permanent until the owner says otherwise): every Android app updates itself from its GitHub
+  releases. New verifier `store-free-self-update` on android-phone 0.2.1, android-tablet 0.1.1 and android-tv 0.1.1;
+  BuildBench v0 expectations for android-tv and android-tablet updated to match. `docs/APP-SELF-UPDATE.md` gains the
+  Snipt phone lessons (download on Install, unknown-apps grant, USER_ACTION_REQUIRED, notice instead of reopen, Play
+  builds drop it); `minimal-permissions` and the Android checklist allow INTERNET only for the updater.
+
 - Fix (from a Codex Sol 6.1 review, 2026-12-11): a non-UTF-8 argument made the CLI panic (exit 101); it is now an
   error (exit 2). `--help` showed v0.2.0; it now shows the Cargo version. `ipados-tablet` pack 0.1.1 accepts
   `keyboard_first` (keyboard was listed as an input but no profile allowed it). Tests added for all three.

@@ -1,5 +1,5 @@
 id = "android-tv"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["android"]
 operating_systems = ["android"]
@@ -13,7 +13,7 @@ primary_inputs = ["dpad"]
 offline_supported = true
 native_io_supported = true
 stack = "compose-tv"
-required_verifiers = ["focus-graph", "dpad-reachability", "far-distance-readability"]
+required_verifiers = ["focus-graph", "dpad-reachability", "far-distance-readability", "store-free-self-update"]
 conflicts = []
 official_references = ["https://developer.android.com/training/tv"]
 dependency_cost = 2

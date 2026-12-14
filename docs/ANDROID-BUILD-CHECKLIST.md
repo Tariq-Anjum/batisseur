@@ -18,7 +18,7 @@ Items marked [U] are from Android docs knowledge and must be re-verified against
 ## 2. Permissions (minimal-permissions verifier)
 - List requested: `$ADB shell dumpsys package <pkg> | grep -A40 'requested permissions'`. Every one needs a one-line reason in the repo.
 - SMS: READ_SMS, SEND_SMS, RECEIVE_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH are runtime/restricted; Play only allows them for the default SMS
-  handler or narrow exceptions [U]. Offline app: no INTERNET, `android:allowBackup="false"`, no READ_CONTACTS unless a feature needs it.
+  handler or narrow exceptions [U]. Offline app: INTERNET and REQUEST_INSTALL_PACKAGES only for the GitHub self-updater (owner rule, `docs/APP-SELF-UPDATE.md`), `android:allowBackup="false"`, no READ_CONTACTS unless a feature needs it.
 - Test shortcut (device with USB debugging; unverified on device [U]): grant a runtime permission with `$ADB shell pm grant <pkg> <permission>`;
   enable a listener with `$ADB shell cmd notification allow_listener <pkg>/<service>`. Still test the real in-app grant flow once.
 - Request in context (when the user taps the feature), handle denial and "don't ask again" with a settings deep link.

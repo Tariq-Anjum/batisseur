@@ -1,5 +1,5 @@
 id = "android-tablet"
-version = "0.1.0"
+version = "0.1.1"
 taxonomy_version = "tt-1.1.0"
 platforms = ["android"]
 operating_systems = ["android"]
@@ -13,7 +13,7 @@ primary_inputs = ["touch"]
 offline_supported = true
 native_io_supported = true
 stack = "compose-adaptive"
-required_verifiers = ["touch-targets", "rotation", "window-resize"]
+required_verifiers = ["touch-targets", "rotation", "window-resize", "store-free-self-update"]
 conflicts = []
 official_references = ["https://developer.android.com/develop/ui/compose/adaptive"]
 dependency_cost = 2
