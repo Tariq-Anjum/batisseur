@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Lessons from shipping Mindbook 0.3-0.4 (2026-12-16): new `docs/RELEASE-AND-INSTALL-LESSONS.md` (static musl,
+  curl-pipe installers, no-systemd hosts, service PATH, tool probes, second-machine test in podman, owner-run publish
+  with privacy and secret scans, Android crash and theme rules, polling alerts, safe README screenshots) and
+  `docs/AGENT-COCKPIT-RESEARCH.md` (Orca vs Herdr measured, features worth copying, Herdr API notes). SKILL.md and
+  README point to both.
+
+- Owner rule (2026-12-16): every Android build uses Google's `android` CLI and the official Android skills. New
+  `docs/ANDROID-CLI-AND-SKILLS.md` (shared copy of all 44 skills in ../android-skills, job-to-skill table,
+  CLI commands in place of raw adb, seen working on a device); SKILL.md points every Android pack at it; android-phone,
+  android-tablet and android-tv list the CLI and skills pages in official_references.
+
 - Owner rule (2026-12-15): Linux services never replace themselves; new `update-notice` verifier on daemon-linux
   0.1.1 (daily check, notice in log and status, owner-run `update` command with health check and rollback). BuildBench
   v0 expectations for daemon-linux and security-audit updated. Guide section in `docs/APP-SELF-UPDATE.md`.

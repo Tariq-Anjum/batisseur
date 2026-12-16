@@ -86,7 +86,14 @@ flowchart LR
 - [`docs/APP-SELF-UPDATE.md`](docs/APP-SELF-UPDATE.md): updating an app without an app store.
 - [`docs/AGENT-FIX-LOOP.md`](docs/AGENT-FIX-LOOP.md): how several AI models can work together.
 - [`docs/MCP-TOOL-SERVER-CHECKLIST.md`](docs/MCP-TOOL-SERVER-CHECKLIST.md): safe design of local tool servers.
+- [`docs/ANDROID-CLI-AND-SKILLS.md`](docs/ANDROID-CLI-AND-SKILLS.md): build and test Android apps with Google's `android` tool and official skills.
+- [`docs/RELEASE-AND-INSTALL-LESSONS.md`](docs/RELEASE-AND-INSTALL-LESSONS.md): what broke when shipping a real app, and the rule that prevents it.
+- [`docs/AGENT-COCKPIT-RESEARCH.md`](docs/AGENT-COCKPIT-RESEARCH.md): what a phone and desktop control room for AI agents needs.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each version.
+
+## 💬 Questions, ideas or problems?
+
+[Open an issue](https://github.com/Tariq-Anjum/batisseur/issues) to report a problem or ask for a feature. batisseur is made and looked after by one person, so only the owner changes the code; pull requests are switched off, and good ideas from issues are added with credit.
 
 ## 📄 License
 

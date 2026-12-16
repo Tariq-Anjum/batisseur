@@ -15,7 +15,11 @@ native_io_supported = true
 stack = "compose-tv"
 required_verifiers = ["focus-graph", "dpad-reachability", "far-distance-readability", "store-free-self-update"]
 conflicts = []
-official_references = ["https://developer.android.com/training/tv"]
+official_references = [
+  "https://developer.android.com/tools/agents/android-cli",
+  "https://developer.android.com/tools/agents/android-skills",
+  "https://developer.android.com/training/tv",
+]
 dependency_cost = 2
 maintenance_cost = 2
 context_cost = 1

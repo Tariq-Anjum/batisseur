@@ -26,6 +26,8 @@ required_verifiers = [
 ]
 conflicts = []
 official_references = [
+  "https://developer.android.com/tools/agents/android-cli",
+  "https://developer.android.com/tools/agents/android-skills",
   "https://developer.android.com/develop/ui/compose/layouts/insets",
   "https://developer.android.com/about/versions/16/behavior-changes-16",
   "https://v2.tauri.app/develop/plugins/develop-mobile/",

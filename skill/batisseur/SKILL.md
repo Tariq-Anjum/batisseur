@@ -28,13 +28,17 @@ Do not install tools, change permissions, or start services through this skill.
    `docs/APP-VERIFIERS.md` for concrete ship-grade mobile/desktop app checks
    (`idle-frame-budget`, `jank-budget`, `memory-budget`, `minimal-permissions`).
    For `android-phone` also read `docs/ANDROID-BUILD-CHECKLIST.md` (plus `docs/ANDROID-SENSITIVE-DATA.md` for private
-   data or encrypted backup, `docs/ANDROID-WIDGET.md` for widgets); for `android-tv` read `docs/ANDROID-TV-APP.md`; for every Android pack
+   data or encrypted backup, `docs/ANDROID-WIDGET.md` for widgets); for `android-tv` read `docs/ANDROID-TV-APP.md`; for every Android pack read
+   `docs/ANDROID-CLI-AND-SKILLS.md` (owner rule: build, install and test with the `android` CLI and load the matching
+   official Android skill from `../android-skills/skills/`); for every Android pack
    (phone, tablet, TV) and Linux app pack (desktop GUI, kiosk, CLI) read `docs/APP-SELF-UPDATE.md`: GitHub
    self-update is a permanent owner rule (`store-free-self-update` verifier) until the owner says otherwise;
    Linux services (daemon-linux) get the `update-notice` rule from the same guide instead; for multi-round agent fixes read
    `docs/AGENT-FIX-LOOP.md`; for RE-assisted feature
    research read `docs/ANDROID-RE-RESEARCH.md` (legal gate first). For a local MCP tool server or sandboxed
-   code-execution tool read `docs/MCP-TOOL-SERVER-CHECKLIST.md`.
+   code-execution tool read `docs/MCP-TOOL-SERVER-CHECKLIST.md`. Before publishing any Linux program, installer or
+   Android app read `docs/RELEASE-AND-INSTALL-LESSONS.md`; for an agent dashboard or terminal app read
+   `docs/AGENT-COCKPIT-RESEARCH.md`.
 
 Use `batisseur validate intent.json` for complete structural input checks.
 Use `batisseur bench --json` for frozen routing regression metrics.
