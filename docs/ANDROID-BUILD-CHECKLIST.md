@@ -40,6 +40,9 @@ Items marked [U] are from Android docs knowledge and must be re-verified against
 - Battery: no polling, no foreground service for it; the system binds the listener.
 - Notification actions (Mark read, Delete, Reply): keep "stale" (item already gone) apart from "error" in the handler. Conflating them made actions silently not apply in the app (Snipt 1.2.0). Snipt used one notification id per conversation; that is a Snipt choice, not a rule. Check each action from the shade, app closed and open.
 
+## 4a. Voice notes and AI edits
+- Recording, speech models, AI proposals with review and undo, Termux tools: `ANDROID-VOICE-AND-AI.md`.
+
 ## 5. RemoteInput (reply from notification)
 - Build the reply action with RemoteInput + PendingIntent; for RemoteInput the PendingIntent must be FLAG_MUTABLE on Android 12+ [U].
 - Check: post a test notification, reply from the shade, confirm the receiver gets the text (logcat tag of our own receiver, not message body).
@@ -51,8 +54,15 @@ Items marked [U] are from Android docs knowledge and must be re-verified against
 - Vault, attempt ids, abort, backup and delete rules: `ANDROID-SENSITIVE-DATA.md`.
 
 ## 7. Home-screen widgets
+- For glass, follow [launcher contrast and wallpaper tests](ANDROID-WIDGET.md#6-layout-and-look).
+  For clear glass, keep refraction on app-owned layers and omit blur. Test moving text behind controls. For an actual wallpaper
+  inside the app, verify a translucent first frame, FLAG_SHOW_WALLPAPER, theme switching and
+  scrolling without trails. A colour palette alone cannot mirror the picture.
+- Clear glass is for the home page. Browse panels, sheets, settings and editors are frosted so text behind cannot be read.
+  Do not trust window blur for this: one vivo phone left the wallpaper sharp although blur was reported as on. Test on the
+  phone, use a strong tint, and go near-solid when `isCrossWindowBlurEnabled` is false.
 - AppWidgetProvider or Glance. `updatePeriodMillis` has a 30-minute floor [U]; prefer update-on-event over timers (idle-frame-budget).
-- Provide a preview image, resizable layouts, solid fallback colours (no blur in RemoteViews), and tap target >= 48dp.
+- Provide a preview image, resizable layouts, solid fallback colours (no live blur in RemoteViews), and tap target >= 48dp.
 - Check: add the widget, resize, reboot device, rotate, toggle dark mode; no crash in `$ADB logcat -b crash`.
 - Data path, launch token, vault gating, timed rows, animation: `ANDROID-WIDGET.md`.
 

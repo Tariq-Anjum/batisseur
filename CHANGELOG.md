@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Rust build research (2026-12-23): add `docs/RUST-BUILD-OPTIONS-RESEARCH.md`, from awesome-rust and upstream
+  documentation, with build options, adoption evidence, platform and licensing tradeoffs, validation needs and a
+  learning path. README and the Batisseur skill link to it. Research only; routing, packs and dependencies unchanged.
+
+- Lessons from QUASAR rounds 2 and 3 (2026-12-20): new `docs/ANDROID-VOICE-AND-AI.md` (recordings that survive
+  interruptions, speech model choice, AI edits with review and undo, Termux tools). `docs/ANDROID-WIDGET.md` replaces
+  "no bitmaps" with the Android 17 memory cap and adds lens glass from a picked picture, frosted tint and size-aware
+  content. The checklist adds frosted inner pages and the vivo window-blur finding. Docs only; packs unchanged.
+
 - Lessons from shipping Mindbook 0.3-0.4 (2026-12-16): new `docs/RELEASE-AND-INSTALL-LESSONS.md` (static musl,
   curl-pipe installers, no-systemd hosts, service PATH, tool probes, second-machine test in podman, owner-run publish
   with privacy and secret scans, Android crash and theme rules, polling alerts, safe README screenshots) and

@@ -8,8 +8,10 @@ Evidence tags like (Snipt widget fix1→fix2) name the review round that found a
   Compose runtime. — Few dependencies; no rewrite of working code (Snipt widget v2 design).
 - **Allowed views only** (FrameLayout, LinearLayout, RelativeLayout, GridLayout, ListView, StackView, ViewFlipper, TextView,
   ImageView, ProgressBar, ...; no subclasses, no custom views, no blur, no inline text input).
-- **No bitmaps in RemoteViews** (`setImageViewBitmap`, `Icon.createWithBitmap`): Android 17 caps RemoteViews bitmap
-  memory and throws above it [U: re-check the current limit]. Use vector/shape drawables.
+- **Prefer vector/shape drawables; use a bitmap only when nothing else can draw the look** (lens glass, §6). Apps targeting
+  Android 17 get an exception when all bitmaps and icons in one update exceed about 6 × screen width × screen height bytes,
+  counted over every size in the size map. Downsample, pre-build few sizes and aim far below the cap (QUASAR: at most
+  1.4 MB each, two sizes). See the official skill `glance-appwidget-updates-and-memory`.
 - **Responsive sizes** with `RemoteViews(Map<SizeF, RemoteViews>)` on API 31+; give older APIs one fixed layout.
 
 ## 2. Data path: one source, same rules as the app
@@ -60,10 +62,37 @@ Evidence tags like (Snipt widget fix1→fix2) name the review round that found a
 - **Accept and document lateness:** inexact alarms can fire late; one widget's redraw must not cancel another's alarm.
 
 ## 6. Layout and look
+- **Live glass over wallpaper.** Use a translucent RemoteViews shape with the launcher radius,
+  light on the top-left edge fading to a soft shade at the bottom right. Avoid a uniform white outline: the QUASAR owner
+  rejected it. A static rim suggests a lens; it cannot displace the launcher's pixels. This is the
+  default and the fallback. Keep the large tap targets translucent too.
+- **Real lens glass needs a picture the user picks.** Widgets get no wallpaper pixels, no position and no backdrop blur.
+  What works without storage permission, a timer or a service (QUASAR round 3; seen aligned on an emulator, not yet
+  confirmed on a phone with its real wallpaper):
+  1. Photo picker once; keep a private copy scaled to the screen (wider if the picture scrolls with the pages).
+  2. Learn the position from `Intent.sourceBounds` when a tap opens an activity, plus the known layout. Save it per widget
+     id and refresh it on every tap. Show "Tap to line up" until it is known. A broadcast tap does not help here.
+  3. Crop, frost and bend the rim off the main thread. Stronger bending at edge and corners; light tint at the rim only.
+  4. Offer nudge, page position and "wallpaper is blurred here": launchers differ and cannot be asked.
+  5. Compare wallpaper id and colours on each update. If they changed, go back to clear glass and ask for the new picture.
+  Moving the widget leaves the old patch until the next tap. Delete saved settings in `onDeleted`.
+- **Frosted widget tint:** use Verre's `--vr-lq-frost` behind text. — QUASAR's first tint (54% dark, 58% light) falls to
+  4.06:1 for main dark-theme text on white and about 2.8 to 3.2:1 for muted text in the worst case (calculated).
+- **A larger widget must show more, not the same buttons stretched.** Small: actions. Wide/tall: latest notes. Large: due
+  items, tickable to-dos, scrolling list and actions. Offer a folder choice and "hide note text" per widget.
+- **Ticking an item from the widget:** send the item's text with its index and change it only if both still match.
+- **Clear widget values from Verre.** Leave about 94% of the wallpaper visible. Use 16/255
+  black as the base with a fine rim and no blur. Back just the white text and icons with
+  144/255 black. Check the complete stack over black and white. Preserve 48 dp hit areas.
+  Refresh placed widgets when the user switches to or from a solid base.
+- **Verify on the launcher.** Change three contrasting wallpapers without replacing the widget
+  (clear glass follows at once; lens glass must fall back and ask).
+  Check pattern continuity through the controls in both themes, toggle solid mode both ways,
+  resize, and try each action. A picker preview alone cannot demonstrate transparency.
 - **Do the height arithmetic at the declared minimum size:** padding + header + tabs + rows (≥ 48 dp each).
   — At 110 dp the layout left about 6 dp for two rows (Snipt widget v2).
 - **Text contrast ≥ 4.5:1 against the card's own colour,** including the dark fallback on older APIs; set an alpha floor
-  on translucent "glass" cards so wallpaper cannot break contrast.
+  behind the labels so wallpaper cannot break contrast.
 - **Clear every reused row:** launchers reuse views after a resize, and ViewFlipper keeps the outgoing page; clear all
   rows on both pages before flipping. — Old rows reappeared after resize and during a flip (Snipt widget fix1→fix3).
 - **contentDescription on every clickable** (who, unread, time, preview); touch targets ≥ 48 dp for rows.

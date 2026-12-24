@@ -28,7 +28,7 @@ Do not install tools, change permissions, or start services through this skill.
    `docs/APP-VERIFIERS.md` for concrete ship-grade mobile/desktop app checks
    (`idle-frame-budget`, `jank-budget`, `memory-budget`, `minimal-permissions`).
    For `android-phone` also read `docs/ANDROID-BUILD-CHECKLIST.md` (plus `docs/ANDROID-SENSITIVE-DATA.md` for private
-   data or encrypted backup, `docs/ANDROID-WIDGET.md` for widgets); for `android-tv` read `docs/ANDROID-TV-APP.md`; for every Android pack read
+   data or encrypted backup, `docs/ANDROID-WIDGET.md` for widgets, `docs/ANDROID-VOICE-AND-AI.md` for voice notes or AI that edits user data); for `android-tv` read `docs/ANDROID-TV-APP.md`; for every Android pack read
    `docs/ANDROID-CLI-AND-SKILLS.md` (owner rule: build, install and test with the `android` CLI and load the matching
    official Android skill from `../android-skills/skills/`); for every Android pack
    (phone, tablet, TV) and Linux app pack (desktop GUI, kiosk, CLI) read `docs/APP-SELF-UPDATE.md`: GitHub
@@ -41,6 +41,10 @@ Do not install tools, change permissions, or start services through this skill.
    `docs/AGENT-COCKPIT-RESEARCH.md`.
 
 Use `batisseur validate intent.json` for complete structural input checks.
+For Rust build planning or a language/toolkit comparison, read
+`docs/RUST-BUILD-OPTIONS-RESEARCH.md` after the selected pack. It is advisory
+research: distinguish documented options from discovery candidates, verify the
+chosen release and platform, and do not treat unlisted stacks as supported routes.
 Use `batisseur bench --json` for frozen routing regression metrics.
 Unknown task/contract versions are errors. Do not silently translate them.
 Workflow sequences are data; do not append extra lifecycle steps to the route.

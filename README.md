@@ -81,7 +81,7 @@ flowchart LR
 - [`docs/SPEC.md`](docs/SPEC.md): how the routing works.
 - [`docs/APP-VERIFIERS.md`](docs/APP-VERIFIERS.md): quality checks for finished apps.
 - [`docs/ANDROID-BUILD-CHECKLIST.md`](docs/ANDROID-BUILD-CHECKLIST.md): Android build steps and checks.
-- [`docs/ANDROID-SENSITIVE-DATA.md`](docs/ANDROID-SENSITIVE-DATA.md), [`docs/ANDROID-WIDGET.md`](docs/ANDROID-WIDGET.md), [`docs/ANDROID-RE-RESEARCH.md`](docs/ANDROID-RE-RESEARCH.md): Android topics.
+- [`docs/ANDROID-SENSITIVE-DATA.md`](docs/ANDROID-SENSITIVE-DATA.md), [`docs/ANDROID-WIDGET.md`](docs/ANDROID-WIDGET.md), [`docs/ANDROID-VOICE-AND-AI.md`](docs/ANDROID-VOICE-AND-AI.md), [`docs/ANDROID-RE-RESEARCH.md`](docs/ANDROID-RE-RESEARCH.md): Android topics.
 - [`docs/ANDROID-TV-APP.md`](docs/ANDROID-TV-APP.md): TV apps for Fire TV and Android TV (from LiQuiD).
 - [`docs/APP-SELF-UPDATE.md`](docs/APP-SELF-UPDATE.md): updating an app without an app store.
 - [`docs/AGENT-FIX-LOOP.md`](docs/AGENT-FIX-LOOP.md): how several AI models can work together.
@@ -89,6 +89,7 @@ flowchart LR
 - [`docs/ANDROID-CLI-AND-SKILLS.md`](docs/ANDROID-CLI-AND-SKILLS.md): build and test Android apps with Google's `android` tool and official skills.
 - [`docs/RELEASE-AND-INSTALL-LESSONS.md`](docs/RELEASE-AND-INSTALL-LESSONS.md): what broke when shipping a real app, and the rule that prevents it.
 - [`docs/AGENT-COCKPIT-RESEARCH.md`](docs/AGENT-COCKPIT-RESEARCH.md): what a phone and desktop control room for AI agents needs.
+- [`docs/RUST-BUILD-OPTIONS-RESEARCH.md`](docs/RUST-BUILD-OPTIONS-RESEARCH.md): Rust build options by software type, tradeoffs, learning path and adoption evidence from awesome-rust and upstream docs.
 - [`CHANGELOG.md`](CHANGELOG.md): what changed in each version.
 
 ## 💬 Questions, ideas or problems?
