@@ -26,6 +26,22 @@ real once. Read before you publish a Linux program, an installer or an Android a
 - Every public repo: pull requests **collaborators only**, issues on, README section "Questions, ideas or problems?"
   saying reports and requests go through Issues and only the owner changes the code.
 
+## Renaming an app and publishing one with a private past
+
+From giving an installed updater a new name and its first GitHub copy (Equinox, 2026-12).
+
+| Rule | Why |
+| --- | --- |
+| Change the shown name only. Keep the command, folders, app id and settings paths; offer the new name as a second command. | History, backups and installed add-ons are found by the old ones. |
+| Search for text that recognises the app's own files (a "written by X" first line, an id) before replacing a name everywhere. Leave those lines as they were, with a comment. | The next version would have refused its own installed files as somebody else's. |
+| A second command as a link changes the process name. Every `pgrep -x name` guard has to look for both. | "Close the app first" would not have seen a window opened by the new name. |
+| An installer never replaces a file of the new name that it did not make. | The name may already belong to another program. |
+| Tests get a HOME of their own, also those that only read. | A test passed until the owner's real settings file existed, then failed on unchanged code. |
+| Scripts that talk to the desktop shell need its `WAYLAND_DISPLAY`. | Started from a service or an agent, the script said that the running shell was not running. |
+| A private history stays private: publish a clean copy in a repository of its own, from a list of what goes out, made from the last commit. | Old commits hold paths, orders and notes that no later edit removes. |
+| Replace personal values with patterns that must each fit exactly once, search the copy for what must not be there, then run the whole test suite on the copy. | A pattern that quietly stops fitting would leak; a copy that was never built may not build. |
+| An app that sends anything to an AI provider asks before the first time. Until then the repository stays private. | A list of installed programs describes a person's computer. |
+
 ## Android
 
 | Rule | Why |
